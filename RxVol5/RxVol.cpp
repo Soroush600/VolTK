@@ -16,7 +16,7 @@ int main(int argc,char** argv)
 
 	IsosurfaceVRScene* scene=new IsosurfaceVRScene;
 	scene->SetBackGroundColor(0.5f,0.5f,0.5f); // 设了一个灰色背景（默认是黑色的）
-	scene->SetData(data);
+	//scene->SetData(data);
 
 	GLUTSceneContainer *mainWindow=GLUTSceneContainer::GetMainWindow();
 	mainWindow->SetTitle("Test Window");
