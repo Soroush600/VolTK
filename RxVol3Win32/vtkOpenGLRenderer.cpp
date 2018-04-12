@@ -1,11 +1,11 @@
-// Scene.cpp
+// vtkOpenGLRenderer.cpp
 //#include "stdafx.h"
-#include "Scene.h"
+#include "vtkOpenGLRenderer.h"
 #include "GL/glut.h"
 
 static const float pi=3.1415926536f;
 
-Scene::Scene()
+vtkOpenGLRenderer::vtkOpenGLRenderer()
 {
 	m_Fovy=45.0f;
 	m_Near=1.0f;
@@ -24,18 +24,18 @@ Scene::Scene()
 	m_Moving=false;
 }
 
-Scene::~Scene()
+vtkOpenGLRenderer::~vtkOpenGLRenderer()
 {
 
 }
 
-void Scene::SetFovy(float fovy)
+void vtkOpenGLRenderer::SetFovy(float fovy)
 {
 	m_Fovy=fovy;
 	m_NeedCalculateCamera=true;
 }
 
-void Scene::Resize(int width, int height)
+void vtkOpenGLRenderer::Resize(int width, int height)
 {
 	glViewport(0, 0, width, height);
 	m_ViewPort[0]=width;
@@ -43,7 +43,7 @@ void Scene::Resize(int width, int height)
 
 	m_NeedCalculateMatrix=true;
 }
-void Scene::_calculateCamera()
+void vtkOpenGLRenderer::_calculateCamera()
 {
 	/// 在这里初始化
 	float size[3];
@@ -61,7 +61,7 @@ void Scene::_calculateCamera()
 	m_NeedCalculateMatrix=true;
 }
 
-void Scene::SetSize3DModified()
+void vtkOpenGLRenderer::SetSize3DModified()
 {
 	m_Translate[0]=m_Translate[1]=m_Translate[2]=0.0f;
 	m_Scale=1.0f;
@@ -69,7 +69,7 @@ void Scene::SetSize3DModified()
 	m_NeedCalculateCamera=true;
 }
 
-void Scene::_calculateMatrix()
+void vtkOpenGLRenderer::_calculateMatrix()
 {
 	// 在这里由参数计算矩阵，全是数学，不讲
 	m_ViewMatrix=Matrix4x4::TranslateMatrix(m_Translate[0],m_Translate[1],m_ZTranslateBase+m_Translate[2])
@@ -91,7 +91,7 @@ void Scene::_calculateMatrix()
 
 }
 
-void Scene::Render()
+void vtkOpenGLRenderer::Render()
 {
 	if (m_NeedCalculateCamera)
 	{
@@ -116,7 +116,7 @@ void Scene::Render()
 }
 
 // 在默认的场景中，我们画一个彩色的正方体。
-void Scene::RenderContent()
+void vtkOpenGLRenderer::RenderContent()
 {
 	glClearColor(0.5f,0.5f,0.5f,1.0f);
 	glClearDepth(1.0f);
@@ -168,21 +168,21 @@ void Scene::RenderContent()
 }
 
 // 这里给出了默认彩色正方体的大小
-void Scene::GetSize3D(float size3D[3])
+void vtkOpenGLRenderer::GetSize3D(float size3D[3])
 {
 	size3D[0]=size3D[1]=size3D[2]=2.0f;
 }
 
-const Matrix4x4& Scene::GetViewMatrix()
+const Matrix4x4& vtkOpenGLRenderer::GetViewMatrix()
 {
 	return m_ViewMatrix;
 }
-const Matrix4x4& Scene::GetProjectionMatrix()
+const Matrix4x4& vtkOpenGLRenderer::GetProjectionMatrix()
 {
 	return m_ProjectionMatrix;
 }
 
-void Scene::_makeReference()
+void vtkOpenGLRenderer::_makeReference()
 {
 	m_OldTranslate[0]=m_Translate[0]; m_OldTranslate[1]=m_Translate[1]; m_OldTranslate[2]=m_Translate[2];
 	m_OldScale=m_Scale;
@@ -193,7 +193,7 @@ void Scene::_makeReference()
 /// 基本思路就是，鼠标按下时，记录当前的鼠标位置和当前的参数；
 /// 鼠标拖动时，根据位移来计算新的参数值。
 /// 左键旋转，右键放缩，中键平移
-void Scene::LButtonDown(int x, int y, bool &redisplay)
+void vtkOpenGLRenderer::LButtonDown(int x, int y, bool &redisplay)
 {
 	_makeReference();
 	m_OldMouseX=x;
@@ -201,12 +201,12 @@ void Scene::LButtonDown(int x, int y, bool &redisplay)
 	m_Rotating=true;
 }
 
-void Scene::LButtonUp(int x, int y, bool &redisplay)
+void vtkOpenGLRenderer::LButtonUp(int x, int y, bool &redisplay)
 {
 	m_Rotating=false;
 }
 
-void Scene::MButtonDown(int x, int y, bool &redisplay)
+void vtkOpenGLRenderer::MButtonDown(int x, int y, bool &redisplay)
 {
 	_makeReference();
 	m_OldMouseX=x;
@@ -214,12 +214,12 @@ void Scene::MButtonDown(int x, int y, bool &redisplay)
 	m_Moving=true;
 }
 
-void Scene::MButtonUp(int x, int y, bool &redisplay)
+void vtkOpenGLRenderer::MButtonUp(int x, int y, bool &redisplay)
 {
 	m_Moving=false;
 }
 
-void Scene::RButtonDown(int x, int y, bool &redisplay)
+void vtkOpenGLRenderer::RButtonDown(int x, int y, bool &redisplay)
 {
 	_makeReference();
 	m_OldMouseX=x;
@@ -227,12 +227,12 @@ void Scene::RButtonDown(int x, int y, bool &redisplay)
 	m_Scaling=true;
 }
 
-void Scene::RButtonUp(int x, int y, bool &redisplay)
+void vtkOpenGLRenderer::RButtonUp(int x, int y, bool &redisplay)
 {
 	m_Scaling=false;
 }
 
-void Scene::MouseMove(int x, int y, bool &redisplay)
+void vtkOpenGLRenderer::MouseMove(int x, int y, bool &redisplay)
 {
 	int dx,dy;
 	if (m_Rotating || m_Moving || m_Scaling)
@@ -280,14 +280,14 @@ void Scene::MouseMove(int x, int y, bool &redisplay)
 	}
 }
 
-void Scene::GetTranslate(float translate[3])
+void vtkOpenGLRenderer::GetTranslate(float translate[3])
 {
 	translate[0]=m_Translate[0];
 	translate[1]=m_Translate[1];
 	translate[2]=m_Translate[2];
 }
 
-void Scene::SetTranslate(const float translate[3])
+void vtkOpenGLRenderer::SetTranslate(const float translate[3])
 {
 	m_Translate[0]=translate[0];
 	m_Translate[1]=translate[1];
@@ -295,12 +295,12 @@ void Scene::SetTranslate(const float translate[3])
 	m_NeedCalculateMatrix=true;
 }
 
-void Scene::SetScale(float scale)
+void vtkOpenGLRenderer::SetScale(float scale)
 {
 	m_Scale=scale;
 	m_NeedCalculateMatrix=true;
 }
-void Scene::SetRotation(const Quaternion& rotation)
+void vtkOpenGLRenderer::SetRotation(const Quaternion& rotation)
 {
 	m_Rotation=rotation;
 	m_NeedCalculateMatrix=true;

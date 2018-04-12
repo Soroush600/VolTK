@@ -21,9 +21,6 @@
     <ClCompile Include="Quaternion.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="Scene.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="Vector4.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
@@ -36,6 +33,9 @@
     <ClCompile Include="vtkWin32RenderWindow.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="vtkOpenGLRenderer.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="开发文档.txt">
@@ -43,16 +43,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AbstractScene.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="Matrix4x4.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="Quaternion.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="Vector4.h">
@@ -62,6 +56,12 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="vtkWin32RenderWindow.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="vtkOpenGLRenderer.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="vtkRenderer.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

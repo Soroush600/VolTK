@@ -1,6 +1,6 @@
 #include "vtkWin32RenderWindow.h"
 
-#include "AbstractScene.h"
+#include "vtkRenderer.h"
 #include "vtkWin32RenderWindowInteractor.h"
 
 
@@ -126,12 +126,12 @@ vtkWin32RenderWindow::~vtkWin32RenderWindow(void)
 
 }
 
-void vtkWin32RenderWindow::SetScene(AbstractScene* scene)
+void vtkWin32RenderWindow::AddRenderer(vtkRenderer* scene)
 {
     m_Scene=scene;
 }
 
-AbstractScene* vtkWin32RenderWindow::GetScene() const
+vtkRenderer* vtkWin32RenderWindow::GetRenderer() const
 {
     return m_Scene;
 }

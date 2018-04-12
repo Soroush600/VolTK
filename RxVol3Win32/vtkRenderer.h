@@ -1,11 +1,11 @@
 //一个抽象的“场景”类
 #pragma once
 
-class AbstractScene
+class vtkRenderer
 {
 public:
-	AbstractScene(){}
-	virtual ~AbstractScene(){}
+	vtkRenderer(){}
+	virtual ~vtkRenderer(){}
 
 	// 初始化，渲染，改变窗口大小，清理
 	virtual void Init(){};

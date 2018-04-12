@@ -1,9 +1,13 @@
+/*
+vtkWin32RenderWindow
+自定义win32 window
+*/
 #pragma once
 #include <Windows.h>
 #include <gl/GL.h>
 #include <gl/GLU.h>//数学相关？
 
-class AbstractScene; // 这个叫前向声明
+class vtkRenderer; // 这个叫前向声明
 class vtkWin32RenderWindowInteractor;
 
 class vtkWin32RenderWindow
@@ -16,8 +20,8 @@ public:
     const WCHAR* GetTitle() const;
 
     // 下面两个函数是新加的
-    void SetScene(AbstractScene* scene);
-    AbstractScene* GetScene() const;
+    void AddRenderer(vtkRenderer* scene);
+    vtkRenderer* GetRenderer() const;
 
     void Create(int posX=0,int posY=0);
 
@@ -35,7 +39,7 @@ private:
     int nShowCmd;
 
     // 增加一个成员
-    AbstractScene *m_Scene;
+    vtkRenderer *m_Scene;
 
     int m_Size[2];
     bool redis;

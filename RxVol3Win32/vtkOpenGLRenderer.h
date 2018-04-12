@@ -1,15 +1,15 @@
-// Scene.h
+// vtkOpenGLRenderer.h
 #ifndef __Scene_h
 #define __Scene_h
 
-#include "AbstractScene.h"
+#include "vtkRenderer.h"
 #include "Quaternion.h"
 
-class Scene : public AbstractScene
+class vtkOpenGLRenderer : public vtkRenderer
 {
 public:
-	Scene();
-	virtual ~Scene();
+	vtkOpenGLRenderer();
+	virtual ~vtkOpenGLRenderer();
 
 	// 设置视场角大小
 	void SetFovy(float fovy);
