@@ -93,23 +93,23 @@ void Scene::_calculateMatrix()
 
 void Scene::Render()
 {
-	if (m_NeedCalculateCamera)
-	{
-		_calculateCamera();
-		m_NeedCalculateCamera=false;
+    if (m_NeedCalculateCamera)
+    {
+        _calculateCamera();
+        m_NeedCalculateCamera=false;
 
-	}
-	if (m_NeedCalculateMatrix)
-	{
-		_calculateMatrix();
-		m_NeedCalculateMatrix=false;
-	}
+    }
+    if (m_NeedCalculateMatrix)
+    {
+        _calculateMatrix();
+        m_NeedCalculateMatrix=false;
+    }
 
-	glMatrixMode(GL_PROJECTION);
-	glLoadMatrixf(m_ProjectionMatrix);
+    glMatrixMode(GL_PROJECTION);
+    glLoadMatrixf(m_ProjectionMatrix);
 
-	glMatrixMode(GL_MODELVIEW);
-	glLoadMatrixf(m_ViewMatrix);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadMatrixf(m_ViewMatrix);
 
 	RenderContent();
 

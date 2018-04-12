@@ -1,0 +1,35 @@
+2018-4-11 16:16:05
+新建一个win32应用程序，注意，这里并不是win32控制台应用程序！！！
+
+2018-4-11 16:22:54
+win32应用程序中调用命令行黑窗口：
+属性->配置属性->生成时间->生成后时间->editbin /subsystem:console $(OutDir)$(ProjectName).exe
+
+2018-4-11 16:24:46
+添加opengl窗口内嵌到win32窗口中：
+头文件↓
+#include <gl/GL.h>
+#include <gl/GLU.h>//数学相关？
+lib库↓
+#pragma comment(lib,"opengl32.lib")
+#pragma comment(lib,"glu32.lib")
+
+2018-4-11 16:31:48
+添加一个point在opengl窗口中
+
+2018-4-11 17:06:43
+添加一个cube在opengl窗口中，然后缩放视野到合适大小
+gluPerspective
+gluLookAt
+
+2018-4-12 12:59:22
+添加了鼠标交互
+Win32SceneContainer
+
+2018-4-12 13:13:37
+char WCHAR LPCWSTR
+
+
+
+
+

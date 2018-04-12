@@ -11,6 +11,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RxVol4", "RxVol4\RxVol4.vcx
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RxVol5", "RxVol5\RxVol5.vcxproj", "{1F338B33-A109-4E73-BD9D-0A766D9EDEE5}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RxVol3Win32", "RxVol3Win32\RxVol3Win32.vcxproj", "{F20BC2AE-60FE-4A01-A305-B495293D4FA3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -53,6 +55,12 @@ Global
 		{1F338B33-A109-4E73-BD9D-0A766D9EDEE5}.Release|Win32.Build.0 = Release|Win32
 		{1F338B33-A109-4E73-BD9D-0A766D9EDEE5}.Release|x64.ActiveCfg = Release|x64
 		{1F338B33-A109-4E73-BD9D-0A766D9EDEE5}.Release|x64.Build.0 = Release|x64
+		{F20BC2AE-60FE-4A01-A305-B495293D4FA3}.Debug|Win32.ActiveCfg = Debug|Win32
+		{F20BC2AE-60FE-4A01-A305-B495293D4FA3}.Debug|Win32.Build.0 = Debug|Win32
+		{F20BC2AE-60FE-4A01-A305-B495293D4FA3}.Debug|x64.ActiveCfg = Debug|Win32
+		{F20BC2AE-60FE-4A01-A305-B495293D4FA3}.Release|Win32.ActiveCfg = Release|Win32
+		{F20BC2AE-60FE-4A01-A305-B495293D4FA3}.Release|Win32.Build.0 = Release|Win32
+		{F20BC2AE-60FE-4A01-A305-B495293D4FA3}.Release|x64.ActiveCfg = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
