@@ -1,3 +1,5 @@
+山寨VTK
+
 2018-4-11 16:16:05
 新建一个win32应用程序，注意，这里并不是win32控制台应用程序！！！
 
@@ -28,6 +30,20 @@ Win32SceneContainer
 
 2018-4-12 13:13:37
 char WCHAR LPCWSTR
+
+2018-4-12 13:36:18
+APIENTRY 替换 callback
+
+2018-4-12 14:12:35
+error C2276: “&”: 绑定成员函数表达式上的非法操作
+加了一个static 
+
+2018-4-12 14:33:40
+添加独立封装交互器 vtkWin32RenderWindowInteractor
+
+2018-4-12 14:52:30
+Win32SceneContainer改为vtkWin32RenderWindow
+
 
 
 

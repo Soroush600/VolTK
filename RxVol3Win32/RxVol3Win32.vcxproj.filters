@@ -27,10 +27,13 @@
     <ClCompile Include="Vector4.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="Win32SceneContainer.cpp">
+    <ClCompile Include="main.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="main.cpp">
+    <ClCompile Include="vtkWin32RenderWindowInteractor.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="vtkWin32RenderWindow.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -55,7 +58,10 @@
     <ClInclude Include="Vector4.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="Win32SceneContainer.h">
+    <ClInclude Include="vtkWin32RenderWindowInteractor.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="vtkWin32RenderWindow.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

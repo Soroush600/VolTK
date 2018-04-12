@@ -39,11 +39,11 @@ LRESULT CALLBACK GLWindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
         break;
     case WM_RBUTTONDOWN:
         {
-        int x = LOWORD(lParam);
-        int y = HIWORD(lParam);
-        bool redis=false;
-        if ( Win32SceneContainer::GetMainWindow()->GetScene()) 
-            Win32SceneContainer::GetMainWindow()->GetScene()->RButtonDown(x,y,redis);
+            int x = LOWORD(lParam);
+            int y = HIWORD(lParam);
+            bool redis=false;
+            if ( Win32SceneContainer::GetMainWindow()->GetScene()) 
+                Win32SceneContainer::GetMainWindow()->GetScene()->RButtonDown(x,y,redis);
         }
         break;
     case WM_RBUTTONUP:
@@ -187,13 +187,13 @@ void Win32SceneContainer::Create(int posX,int posY)
             TranslateMessage(&msg);//如果不是呢？先转换成应用程序类型的消息
             DispatchMessage(&msg);//然后派发我自己
         }      
-           
-        
+
+
         if (s_pMainWindow->m_Scene) 
             s_pMainWindow->m_Scene->Render(); 
-              
+
         SwapBuffers(dc);
-     }
+    }
 }
 
 

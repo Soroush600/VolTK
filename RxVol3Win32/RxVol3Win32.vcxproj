@@ -82,7 +82,8 @@
     <ClCompile Include="Quaternion.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="Vector4.cpp" />
-    <ClCompile Include="Win32SceneContainer.cpp" />
+    <ClCompile Include="vtkWin32RenderWindowInteractor.cpp" />
+    <ClCompile Include="vtkWin32RenderWindow.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="开发文档.txt" />
@@ -93,7 +94,8 @@
     <ClInclude Include="Quaternion.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="Vector4.h" />
-    <ClInclude Include="Win32SceneContainer.h" />
+    <ClInclude Include="vtkWin32RenderWindowInteractor.h" />
+    <ClInclude Include="vtkWin32RenderWindow.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
