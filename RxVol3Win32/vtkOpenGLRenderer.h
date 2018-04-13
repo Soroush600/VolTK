@@ -5,6 +5,8 @@
 #include "vtkRenderer.h"
 #include "Quaternion.h"
 
+#include "vtkActor.h"
+
 class vtkOpenGLRenderer : public vtkRenderer
 {
 public:
@@ -57,6 +59,10 @@ public:
 	virtual void RButtonUp(int x, int y, bool &redisplay);
 
 	virtual void MouseMove(int x, int y, bool &redisplay);
+
+
+    //  [4/13/2018 winston-pc]
+    void AddActor(vtkActor *p);
 
 protected:
 	// 由子类具体绘制具体的内容
@@ -117,6 +123,7 @@ private:
 	bool m_Scaling;
 	bool m_Moving;
 
+    vtkActor *p_actor;
 };
 
 #endif

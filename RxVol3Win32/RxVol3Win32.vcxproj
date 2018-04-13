@@ -80,8 +80,12 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Matrix4x4.cpp" />
     <ClCompile Include="Quaternion.cpp" />
+    <ClCompile Include="vtkActor.cpp" />
+    <ClCompile Include="vtkOpenGLPolyDataMapper.cpp" />
+    <ClCompile Include="vtkQuads.cpp" />
     <ClCompile Include="vtkOpenGLRenderer.cpp" />
     <ClCompile Include="Vector4.cpp" />
+    <ClCompile Include="vtkPoint.cpp" />
     <ClCompile Include="vtkWin32RenderWindowInteractor.cpp" />
     <ClCompile Include="vtkWin32RenderWindow.cpp" />
   </ItemGroup>
@@ -89,6 +93,10 @@
     <None Include="开发文档.txt" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="vtkActor.h" />
+    <ClInclude Include="vtkOpenGLPolyDataMapper.h" />
+    <ClInclude Include="vtkQuads.h" />
+    <ClInclude Include="vtkPoint.h" />
     <ClInclude Include="vtkRenderer.h" />
     <ClInclude Include="Matrix4x4.h" />
     <ClInclude Include="Quaternion.h" />

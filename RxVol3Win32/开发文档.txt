@@ -44,6 +44,9 @@ error C2276: “&”: 绑定成员函数表达式上的非法操作
 2018-4-12 14:52:30
 Win32SceneContainer改为vtkWin32RenderWindow
 
+2018-4-13 14:08:09
+添加独立actor vtkActor
+
 
 
 

@@ -22,6 +22,8 @@ vtkOpenGLRenderer::vtkOpenGLRenderer()
 	m_Rotating=false;
 	m_Scaling=false;
 	m_Moving=false;
+
+    p_actor = nullptr;
 }
 
 vtkOpenGLRenderer::~vtkOpenGLRenderer()
@@ -125,48 +127,16 @@ void vtkOpenGLRenderer::RenderContent()
 	glEnable(GL_DEPTH_TEST);
 	glDepthFunc(GL_LEQUAL);
 
-	glBegin(GL_QUADS);
-
-	glColor3f(1.0f,0.0f,0.0f);
-	glVertex3f(-1.0f,-1.0f,-1.0f);
-	glVertex3f(1.0f,-1.0f,-1.0f);
-	glVertex3f(1.0f,1.0f,-1.0f);
-	glVertex3f(-1.0f,1.0f,-1.0f);
-
-	glColor3f(0.0f,1.0f,0.0f);
-	glVertex3f(-1.0f,-1.0f,-1.0f);
-	glVertex3f(-1.0f,1.0f,-1.0f);
-	glVertex3f(-1.0f,1.0f,1.0f);
-	glVertex3f(-1.0f,-1.0f,1.0f);
-
-	glColor3f(0.0f,0.0f,1.0f);
-	glVertex3f(-1.0f,-1.0f,-1.0f);
-	glVertex3f(-1.0f,-1.0f,1.0f);
-	glVertex3f(1.0f,-1.0f,1.0f);
-	glVertex3f(1.0f,-1.0f,-1.0f);
-
-	glColor3f(0.0f,1.0f,1.0f);
-	glVertex3f(1.0f,1.0f,1.0f);
-	glVertex3f(-1.0f,1.0f,1.0f);
-	glVertex3f(-1.0f,-1.0f,1.0f);
-	glVertex3f(1.0f,-1.0f,1.0f);
-
-	glColor3f(1.0f,0.0f,1.0f);
-	glVertex3f(1.0f,1.0f,1.0f);
-	glVertex3f(1.0f,-1.0f,1.0f);
-	glVertex3f(1.0f,-1.0f,-1.0f);
-	glVertex3f(1.0f,1.0f,-1.0f);
-
-	glColor3f(1.0f,1.0f,0.0f);
-	glVertex3f(1.0f,1.0f,1.0f);
-	glVertex3f(1.0f,1.0f,-1.0f);
-	glVertex3f(-1.0f,1.0f,-1.0f);
-	glVertex3f(-1.0f,1.0f,1.0f);
-
-	glEnd();
-
+    if (p_actor!=nullptr)
+    {
+        p_actor->vtkOpenGLDraw();
+    }    
 }
-
+//
+void vtkOpenGLRenderer::AddActor(vtkActor *p)
+{
+    p_actor = p;
+}
 // 这里给出了默认彩色正方体的大小
 void vtkOpenGLRenderer::GetSize3D(float size3D[3])
 {

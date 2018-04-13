@@ -36,6 +36,18 @@
     <ClCompile Include="vtkOpenGLRenderer.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="vtkActor.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="vtkPoint.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="vtkQuads.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="vtkOpenGLPolyDataMapper.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="开发文档.txt">
@@ -62,6 +74,18 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="vtkRenderer.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="vtkActor.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="vtkPoint.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="vtkQuads.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="vtkOpenGLPolyDataMapper.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
